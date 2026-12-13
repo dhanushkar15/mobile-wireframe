@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile App Wireframe</title>
+  <style>
+    :root {
+      --ink: #1d1d1f;
+      --muted: #77777d;
+      --line: #d4d4d8;
+      --surface: #f7f7f8;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ececee;
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 2px solid #a9a9ad;
+      border-radius: 34px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.12);
+      position: relative;
+    }
+    .status {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .status-icons { display:flex; gap:6px; align-items:center; }
+    .screen { display:none; height: calc(100% - 44px); }
+    .screen.active { display:block; }
+    .content {
+      height: calc(100% - 78px);
+      overflow-y: auto;
+      padding: 8px 20px 20px;
+    }
+    .topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin:0; font-size:26px; letter-spacing:-.5px; }
+    h2 { margin:0 0 12px; font-size:18px; }
+    .avatar {
+      width: 42px; height:42px;
+      border: 2px solid var(--ink);
+      border-radius:50%;
+      display:grid; place-items:center;
+      font-size:13px; font-weight:800;
+    }
+    .search {
+      height:48px;
+      border:2px solid var(--line);
+      border-radius:12px;
+      display:flex; align-items:center;
+      gap:10px; padding:0 14px;
+      color:var(--muted);
+      margin:4px 0 20px;
+      background:var(--surface);
+    }
+    .search-icon { width:18px; height:18px; border:2px solid var(--muted); border-radius:50%; position:relative; }
+    .search-icon::after { content:""; position:absolute; width:7px; border-top:2px solid var(--muted); right:-6px; bottom:-3px; transform:rotate(45deg); }
+    .hero {
+      min-height: 168px;
+      border:2px solid var(--ink);
+      border-radius:16px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      margin-bottom:22px;
+      background:#fff;
+    }
+    .hero-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+    .progress-row { display:flex; align-items:flex-end; justify-content:space-between; }
+    .progress-row strong { font-size:34px; }
+    .progress {
+      width:145px; height:10px;
+      border:2px solid var(--ink);
+      border-radius:20px;
+      overflow:hidden;
+    }
+    .progress > span { display:block; width:68%; height:100%; background:var(--ink); }
+    .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .section-head h2 { margin:0; }
+    .text-button { border:0; background:transparent; color:var(--ink); font-weight:700; cursor:pointer; }
+    .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card {
+      min-height:132px;
+      border:2px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      background:var(--paper);
+    }
+    .card-art { height:50px; border:1.5px dashed var(--muted); border-radius:8px; margin-bottom:12px; position:relative; }
+    .card-art::after { content:""; position:absolute; width:18px; height:18px; border:2px solid var(--muted); border-radius:50%; right:10px; top:14px; }
+    .card strong { display:block; font-size:15px; margin-bottom:5px; }
+    .card span { color:var(--muted); font-size:12px; }
+    .nav {
+      position:absolute; left:0; right:0; bottom:0;
+      height:78px;
+      border-top:2px solid var(--line);
+      background:var(--paper);
+      display:grid; grid-template-columns:repeat(4,1fr);
+      align-items:center;
+      padding:6px 8px 10px;
+    }
+    .nav button {
+      height:62px; border:0; background:transparent;
+      color:var(--muted); font-size:11px; font-weight:700;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+      cursor:pointer;
+    }
+    .nav button.active { color:var(--ink); }
+    .nav-icon { width:22px; height:22px; border:2px solid currentColor; border-radius:6px; position:relative; }
+    .nav button:nth-child(1) .nav-icon::after { content:""; position:absolute; width:8px; border-top:2px solid currentColor; left:5px; top:9px; }
+    .nav button:nth-child(2) .nav-icon { border-radius:50%; }
+    .nav button:nth-child(3) .nav-icon { border-radius:50% 50% 4px 4px; }
+    .nav button:nth-child(4) .nav-icon { border-radius:50%; }
+    .list { display:flex; flex-direction:column; gap:10px; }
+    .list-item { height:76px; border:2px solid var(--line); border-radius:14px; display:flex; align-items:center; padding:12px; gap:12px; }
+    .list-thumb { width:48px;height:48px;border:2px solid var(--muted);border-radius:10px;flex:none; }
+    .list-copy { flex:1; }
+    .list-copy strong { display:block; margin-bottom:5px; }
+    .list-copy span { color:var(--muted); font-size:12px; }
+    .radio { width:20px; height:20px; border:2px solid var(--ink); border-radius:50%; }
+    .back { border:0; background:transparent; font-size:22px; cursor:pointer; }
+    .detail-hero { height:210px; border:2px solid var(--ink); border-radius:16px; display:grid; place-items:center; margin:8px 0 18px; background:var(--surface); }
+    .detail-hero .mock-circle { width:100px;height:100px;border:3px dashed var(--muted);border-radius:50%; }
+    .meta { display:flex; gap:8px; margin-bottom:16px; }
+    .pill { border:1.5px solid var(--line); border-radius:20px; padding:7px 10px; font-size:12px; color:var(--muted); }
+    .primary { width:100%; height:52px; border:2px solid var(--ink); border-radius:12px; background:var(--ink); color:#fff; font-weight:800; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <main class="phone" aria-label="Mobile app wireframe">
+    <div class="status">
+      <span>9:41</span>
+      <div class="status-icons"><span>●●●</span><span>▰</span></div>
+    </div>
+
+    <section class="screen active" id="home">
+      <div class="content">
+        <header class="topbar">
+          <h1>Good morning</h1>
+          <div class="avatar">JD</div>
+        </header>
+        <div class="search"><span class="search-icon"></span><span>Search</span></div>
+        <article class="hero">
+          <span class="hero-label">Daily progress</span>
+          <div class="progress-row">
+            <strong>68%</strong>
+            <div class="progress"><span></span></div>
+          </div>
+        </article>
+        <div class="section-head"><h2>Continue</h2><button class="text-button">View all</button></div>
+        <div class="cards">
+          <article class="card" data-detail="Morning workout">
+            <div class="card-art"></div><strong>Morning workout</strong><span>12 min left</span>
+          </article>
+          <article class="card" data-detail="Daily reflection">
+            <div class="card-art"></div><strong>Daily reflection</strong><span>3 min</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="explore">
+      <div class="content">
+        <header class="topbar"><h1>Explore</h1><div class="avatar">JD</div></header>
+        <div class="search"><span class="search-icon"></span><span>Search activities</span></div>
+        <div class="section-head"><h2>For you</h2></div>
+        <div class="list">
+          <article class="list-item" data-detail="Breathing basics"><div class="list-thumb"></div><div class="list-copy"><strong>Breathing basics</strong><span>5 min · Beginner</span></div><div class="radio"></div></article>
+          <article class="list-item" data-detail="Strength routine"><div class="list-thumb"></div><div class="list-copy"><strong>Strength routine</strong><span>20 min · Intermediate</span></div><div class="radio"></div></article>
+          <article class="list-item" data-detail="Mindful reset"><div class="list-thumb"></div><div class="list-copy"><strong>Mindful reset</strong><span>8 min · All levels</span></div><div class="radio"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="progress">
+      <div class="content">
+        <header class="topbar"><h1>Progress</h1><div class="avatar">JD</div></header>
+        <article class="hero"><span class="hero-label">This week</span><div class="progress-row"><strong>4 / 7</strong><div class="progress"><span style="width:58%"></span></div></div></article>
+        <div class="section-head"><h2>Recent activity</h2></div>
+        <div class="list">
+          <article class="list-item"><div class="list-thumb"></div><div class="list-copy"><strong>Workout completed</strong><span>Today · 24 min</span></div></article>
+          <article class="list-item"><div class="list-thumb"></div><div class="list-copy"><strong>Reflection saved</strong><span>Yesterday · 5 min</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="profile">
+      <div class="content">
+        <header class="topbar"><h1>Profile</h1><div class="avatar">JD</div></header>
+        <div class="detail-hero"><div class="mock-circle"></div></div>
+        <h2>Jamie Doe</h2>
+        <div class="meta"><span class="pill">Level 8</span><span class="pill">12 day streak</span></div>
+        <div class="list">
+          <article class="list-item"><div class="list-copy"><strong>Preferences</strong><span>Goals and reminders</span></div><strong>›</strong></article>
+          <article class="list-item"><div class="list-copy"><strong>Notifications</strong><span>Daily summary</span></div><strong>›</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="detail">
+      <div class="content">
+        <header class="topbar"><button class="back" aria-label="Go back">←</button><h1 id="detail-title">Activity</h1><span></span></header>
+        <div class="detail-hero"><div class="mock-circle"></div></div>
+        <h2>Overview</h2>
+        <p style="color:var(--muted);line-height:1.6">A short description of this activity, the benefits, and what the user can expect.</p>
+        <div class="meta"><span class="pill">12 min</span><span class="pill">Beginner</span></div>
+        <button class="primary">Start activity</button>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="active" data-screen="home"><span class="nav-icon"></span><span>Home</span></button>
+      <button data-screen="explore"><span class="nav-icon"></span><span>Explore</span></button>
+      <button data-screen="progress"><span class="nav-icon"></span><span>Progress</span></button>
+      <button data-screen="profile"><span class="nav-icon"></span><span>Profile</span></button>
+    </nav>
+  </main>
+  <script>
+    const screens = document.querySelectorAll('.screen');
+    const navButtons = document.querySelectorAll('.nav button');
+    function showScreen(id) {
+      screens.forEach(screen => screen.classList.toggle('active', screen.id === id));
+      const nav = document.querySelector('.nav');
+      nav.style.display = id === 'detail' ? 'none' : 'grid';
+      navButtons.forEach(button => button.classList.toggle('active', button.dataset.screen === id));
+    }
+    navButtons.forEach(button => button.addEventListener('click', () => showScreen(button.dataset.screen)));
+    document.querySelectorAll('[data-detail]').forEach(item => item.addEventListener('click', () => {
+      document.getElementById('detail-title').textContent = item.dataset.detail;
+      showScreen('detail');
+    }));
+    document.querySelector('.back').addEventListener('click', () => showScreen('home'));
+  </script>
+</body>
+</html>
